@@ -731,25 +731,6 @@ $diff->all();
 > [!NOTE]
 > This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-diff).
 
-<a name="method-diffusing"></a>
-#### `diffUsing()` {.collection-method}
-
-Unlike `diff`, `diffUsing` compares the values using a user-supplied callback function. This method will return the values in the original collection that are not present in the given collection, as determined by the callback:
-
-```php
-$collection = collect([1, 2, 3, 4, 5]);
-
-$diff = $collection->diffUsing([2, 4, 6, 8], function (int $a, int $b) {
-    return $a <=> $b;
-});
-
-$diff->all();
-
-// [1, 3, 5]
-```
-
-The callback receives the two values and must return an integer indicating whether the first is less than, equal to, or greater than the second. This allows comparisons that `diff` cannot perform, such as a case-insensitive comparison using `strcasecmp`. For more information, refer to the PHP documentation on [`array_udiff`](https://www.php.net/manual/en/function.array-udiff.php), which is the PHP function that the `diffUsing` method utilizes internally.
-
 <a name="method-diffassoc"></a>
 #### `diffAssoc()` {.collection-method}
 
@@ -847,6 +828,25 @@ $diff->all();
 ```
 
 The callback receives the two keys and must return an integer indicating whether the first is less than, equal to, or greater than the second. For more information, refer to the PHP documentation on [`array_diff_ukey`](https://www.php.net/manual/en/function.array-diff-ukey.php), which is the PHP function that the `diffKeysUsing` method utilizes internally.
+
+<a name="method-diffusing"></a>
+#### `diffUsing()` {.collection-method}
+
+Unlike `diff`, `diffUsing` compares the values using a user-supplied callback function. This method will return the values in the original collection that are not present in the given collection, as determined by the callback:
+
+```php
+$collection = collect([1, 2, 3, 4, 5]);
+
+$diff = $collection->diffUsing([2, 4, 6, 8], function (int $a, int $b) {
+    return $a <=> $b;
+});
+
+$diff->all();
+
+// [1, 3, 5]
+```
+
+The callback receives the two values and must return an integer indicating whether the first is less than, equal to, or greater than the second. This allows comparisons that `diff` cannot perform, such as a case-insensitive comparison using `strcasecmp`. For more information, refer to the PHP documentation on [`array_udiff`](https://www.php.net/manual/en/function.array-udiff.php), which is the PHP function that the `diffUsing` method utilizes internally.
 
 <a name="method-doesntcontain"></a>
 #### `doesntContain()` {.collection-method}
